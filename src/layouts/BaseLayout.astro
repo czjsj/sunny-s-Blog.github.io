@@ -21,13 +21,13 @@ const { title, description = "A minimalist personal blog." } = Astro.props;
 	</head>
 	<body class="flex flex-col min-h-screen px-6 sm:px-12 py-8 max-w-4xl mx-auto">
 		<header class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-16 sm:mb-24 gap-4">
-			<a href="/" class="text-xl font-semibold tracking-tight text-primary hover:opacity-70 transition-opacity">
+			<a href={import.meta.env.BASE_URL} class="text-xl font-semibold tracking-tight text-primary hover:opacity-70 transition-opacity">
 				Minimal.
 			</a>
 			<nav class="flex gap-6 text-sm font-medium text-secondary">
-				<a href="/" class="hover:text-primary transition-colors">首页</a>
-				<a href="/about" class="hover:text-primary transition-colors">关于</a>
-				<a href="https://github.com/yourusername" target="_blank" class="hover:text-primary transition-colors">GitHub</a>
+				<a href={import.meta.env.BASE_URL} class="hover:text-primary hover:scale-105 transition-all duration-300">首页</a>
+				<a href={`${import.meta.env.BASE_URL}about`} class="hover:text-primary hover:scale-105 transition-all duration-300">关于</a>
+				<a href="https://github.com/yourusername" target="_blank" class="hover:text-primary hover:scale-105 transition-all duration-300">GitHub</a>
 			</nav>
 		</header>
 
