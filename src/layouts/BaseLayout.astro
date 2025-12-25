@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "A minimalist personal blog." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body class="flex flex-col min-h-screen px-6 sm:px-12 py-8 max-w-4xl mx-auto">
+		<header class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-16 sm:mb-24 gap-4">
+			<a href="/" class="text-xl font-semibold tracking-tight text-primary hover:opacity-70 transition-opacity">
+				Minimal.
+			</a>
+			<nav class="flex gap-6 text-sm font-medium text-secondary">
+				<a href="/" class="hover:text-primary transition-colors">首页</a>
+				<a href="/about" class="hover:text-primary transition-colors">关于</a>
+				<a href="https://github.com/yourusername" target="_blank" class="hover:text-primary transition-colors">GitHub</a>
+			</nav>
+		</header>
+
+		<main class="flex-grow w-full">
+			<slot />
+		</main>
+
+		<footer class="mt-24 pt-8 border-t border-border text-xs text-secondary flex justify-between items-center">
+			<p>&copy; {new Date().getFullYear()} Your Name</p>
+			<p>Built with Astro & Tailwind</p>
+		</footer>
+	</body>
+</html>

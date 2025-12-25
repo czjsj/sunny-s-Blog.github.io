@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-primary font-sans antialiased leading-relaxed selection:bg-black selection:text-white;
+  }
+}
+
+.prose {
+    @apply max-w-none text-secondary;
+}
+.prose h1, .prose h2, .prose h3 {
+    @apply text-primary font-semibold tracking-tight;
+}
+.prose a {
+    @apply text-primary underline decoration-neutral-300 underline-offset-4 hover:decoration-black transition-all;
+}
